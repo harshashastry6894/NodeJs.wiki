@@ -1,0 +1,103 @@
+Mongo DB:
+It is no sql document data base and it uses a structered way to store and access data. (Ledger book)
+
+Document:
+A way to organize and store data as a set of field value pairs.
+
+Mongo DB Atlas:
+MongoDB Atlas is a fully-managed cloud database developed by the same people that build MongoDB. 
+Atlas handles all the complexity of deploying, managing, and healing your deployments on the cloud service provider of your choice (AWS, Azure, and GCP).
+
+Atlas: https://cloud.mongodb.com/v2/5fbe56b9cd3fab68c99facc1#clusters
+username: m001-student
+password: m001-mongodb-basics
+
+DATA STORING
+-> MongoDB store data in JSON format.
+-> JSON is friendly, readable but it is text based, space and time consuming, limited data types.
+-> In order to avoid cons of JSON mongodb stores data in BSON format( Binary JSON) and it is not human readable. 
+
+Commands:
+
+View collections in the active db:
+show collections
+
+Switch the active db to training:
+use training
+
+View all available databases:
+show dbs
+
+FIND:
+Find the documents with _id: 1
+db.inspections.findOne({ "_id": 1 })
+db.zips.find({"state": "NY", "city": "ALBANY"}).pretty() -> returns data in user readable JSON format
+
+INSERT:
+Insert three test documents:
+db.inspections.insert([ { "test": 1 }, { "test": 2 }, { "test": 3 } ])
+
+Insert three test documents but specify the _id values:
+db.inspections.insert([{ "_id": 1, "test": 1 },{ "_id": 1, "test": 2 },
+                       { "_id": 3, "test": 3 }])   
+
+Insert multiple documents specifying the _id values, and using the "ordered": false option.
+db.inspections.insert([{ "_id": 1, "test": 1 },{ "_id": 1, "test": 2 },
+                       { "_id": 3, "test": 3 }],{ "ordered": false })
+					   
+Insert multiple documents with _id: 1 with the default "ordered": true setting
+db.inspection.insert([{ "_id": 1, "test": 1 },{ "_id": 3, "test": 3 }])
+
+UPDATE:
+Update all documents in the zips collection where the city field is equal to "HUDSON" by adding 10 to the current value of the "pop" field.
+db.zips.updateMany({ "city": "HUDSON" }, { "$inc": { "pop": 10 } }) 
+$inc is used to increment the value.
+
+Update a single document in the zips collection where the zip field is equal to "12534" by setting the value of the "pop" field to 17630.
+db.zips.updateOne({ "zip": "12534" }, { "$set": { "pop": 17630 } })
+$set is used to update the value to particular value.
+
+Update a single document in the zips collection where the zip field is equal to "12534" by setting the value of the "popupation" field to 17630.
+db.zips.updateOne({ "zip": "12534" }, { "$set": { "population": 17630 } })
+
+Update one document in the grades collection where the student_id is ``250`` *, and the class_id field is 339 , by adding a document element to the "scores" array.
+db.grades.updateOne({ "student_id": 250, "class_id": 339 },
+                    { "$push": { "scores": { "type": "extra credit",
+                                             "score": 100 }
+                                }
+                     })
+$push is used to add a new value to already existing object.
+
+DELETE:
+Delete all the documents that have test field equal to 1.
+db.inspections.deleteMany({ "test": 1 })
+
+Delete one document that has test field equal to 3.
+db.inspections.deleteOne({ "test": 3 })
+
+Drop the inspection collection.
+db.inspection.drop()
+
+LOGICAL OPERATORS:
+$eq -> equal 
+$neq -> not equal 
+$lt-> less than 
+$gt -> greater than  
+$lte -> less than or equal to 
+$gte -> greater than or equal to
+syntax: { field : { operator : value }}
+
+Find all documents where the tripduration was less than or equal to 70 seconds and the usertype was not Subscriber:
+db.trips.find({ "tripduration": { "$lte" : 70 },
+                "usertype": { "$ne": "Subscriber" } }).pretty()
+				
+Find all documents where the tripduration was less than or equal to 70 seconds and the usertype was Customer using a redundant equality operator:
+db.trips.find({ "tripduration": { "$lte" : 70 },
+                "usertype": { "$eq": "Customer" }}).pretty()
+				
+Find all documents where the tripduration was less than or equal to 70 seconds and the usertype was Customer using the implicit equality operator:
+db.trips.find({ "tripduration": { "$lte" : 70 },
+                "usertype": "Customer" }).pretty()
+				
+$and -> match all of the specified query class
+
