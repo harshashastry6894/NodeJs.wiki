@@ -8,14 +8,14 @@ A way to organize and store data as a set of field value pairs.
 MongoDB Atlas is a fully-managed cloud database developed by the same people that build MongoDB. 
 Atlas handles all the complexity of deploying, managing, and healing your deployments on the cloud service provider of your choice (AWS, Azure, and GCP).
 
-**Atlas: https://cloud.mongodb.com/v2/5fbe56b9cd3fab68c99facc1#clusters**
-**username: m001-student**
-**password: m001-mongodb-basics**
+`**Atlas: https://cloud.mongodb.com/v2/5fbe56b9cd3fab68c99facc1#clusters**`
+`**username: m001-student**`
+`**password: m001-mongodb-basics**`
 
 **DATA STORING**
--> MongoDB store data in JSON format.
--> JSON is friendly, readable but it is text based, space and time consuming, limited data types.
--> In order to avoid cons of JSON mongodb stores data in BSON format( Binary JSON) and it is not human readable. 
+* MongoDB store data in JSON format.
+* JSON is friendly, readable but it is text based, space and time consuming, limited data types.
+* In order to avoid cons of JSON mongodb stores data in BSON format( Binary JSON) and it is not human readable. 
 
 **Commands:**
 
