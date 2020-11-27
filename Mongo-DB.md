@@ -142,3 +142,14 @@ syntax: `{ field: { operator : {statement}}`
 
 `$not` -> Negates the query requirement
 
+`$and` operator is used when you want to apply and more than once in an explicit query
+
+`Find all documents where airplanes CR2 or A81 left or landed in the KZN airport:
+
+`db.routes.find({ "$and": [ { "$or" :[ { "dst_airport": "KZN" },
+                                    { "src_airport": "KZN" }
+                                  ] },
+                          { "$or" :[ { "airplane": "CR2" },
+                                     { "airplane": "A81" } ] }
+                         ]}).pretty()`
+
