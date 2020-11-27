@@ -1,7 +1,7 @@
-Mongo DB:
+# Mongo DB:
 It is no sql document data base and it uses a structered way to store and access data. (Ledger book)
 
-Document:
+**Document:**
 A way to organize and store data as a set of field value pairs.
 
 Mongo DB Atlas:
