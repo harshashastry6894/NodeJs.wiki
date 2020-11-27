@@ -32,11 +32,14 @@ show dbs
 
 _**FIND:**_
 Find the documents with _id: 1
+
 db.inspections.findOne({ "_id": 1 })
+
 db.zips.find({"state": "NY", "city": "ALBANY"}).pretty() -> returns data in user readable JSON format
 
 _**INSERT:**_
 Insert three test documents:
+
 db.inspections.insert([ { "test": 1 }, { "test": 2 }, { "test": 3 } ])
 
 Insert three test documents but specify the _id values:
