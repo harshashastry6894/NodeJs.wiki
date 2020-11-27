@@ -130,7 +130,7 @@ Find all documents where the tripduration was less than or equal to 70 seconds a
 `db.trips.find({ "tripduration": { "$lte" : 70 },`
                 `"usertype": "Customer" }).pretty()`
 
-syntax: `{ field: { operator : [{statement 1, statement 2...}]}}
+syntax: `{ field: { operator : [{statement 1, statement 2...}]}}`
 				
 `$and` -> match all of the specified query class
 
@@ -138,7 +138,7 @@ syntax: `{ field: { operator : [{statement 1, statement 2...}]}}
 
 `$nor` -> Fail to match both the clause
 
-syntax: `{ field: { operator : {statement}}
+syntax: `{ field: { operator : {statement}}`
 
 `$not` -> Negates the query requirement
 
