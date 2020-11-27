@@ -12,20 +12,20 @@ Atlas handles all the complexity of deploying, managing, and healing your deploy
 * username: m001-student
 * password: m001-mongodb-basics
 
-**DATA STORING**
+**Data Storing**
 * MongoDB store data in JSON format.
 * JSON is friendly, readable but it is text based, space and time consuming, limited data types.
 * In order to avoid cons of JSON mongodb stores data in BSON format( Binary JSON) and it is not human readable. 
 
 **Commands:**
 
-View collections in the active db:
+* View collections in the active db:
 show collections
 
-Switch the active db to training:
+* Switch the active db to training:
 use training
 
-View all available databases:
+* View all available databases:
 show dbs
 
 _**FIND:**_
