@@ -22,36 +22,39 @@ Atlas handles all the complexity of deploying, managing, and healing your deploy
 **Commands:**
 
 * View collections in the active db:
-show collections
+`show collections`
 
 * Switch the active db to training:
-use training
+`use training`
 
 * View all available databases:
-show dbs
+`show dbs`
 
 _**FIND:**_
 Find the documents with _id: 1
 
-db.inspections.findOne({ "_id": 1 })
+`db.inspections.findOne({ "_id": 1 })`
 
-db.zips.find({"state": "NY", "city": "ALBANY"}).pretty() -> returns data in user readable JSON format
+`db.zips.find({"state": "NY", "city": "ALBANY"}).pretty()` -> returns data in user readable JSON format
 
 _**INSERT:**_
 Insert three test documents:
 
-db.inspections.insert([ { "test": 1 }, { "test": 2 }, { "test": 3 } ])
+`db.inspections.insert([ { "test": 1 }, { "test": 2 }, { "test": 3 } ])`
 
 Insert three test documents but specify the _id values:
-db.inspections.insert([{ "_id": 1, "test": 1 },{ "_id": 1, "test": 2 },
-                       { "_id": 3, "test": 3 }])   
+
+`db.inspections.insert([{ "_id": 1, "test": 1 },{ "_id": 1, "test": 2 },`
+                       `{ "_id": 3, "test": 3 }]) `  
 
 Insert multiple documents specifying the _id values, and using the "ordered": false option.
-db.inspections.insert([{ "_id": 1, "test": 1 },{ "_id": 1, "test": 2 },
-                       { "_id": 3, "test": 3 }],{ "ordered": false })
+
+`db.inspections.insert([{ "_id": 1, "test": 1 },{ "_id": 1, "test": 2 },`
+                       `{ "_id": 3, "test": 3 }],{ "ordered": false })`
 					   
 Insert multiple documents with _id: 1 with the default "ordered": true setting
-db.inspection.insert([{ "_id": 1, "test": 1 },{ "_id": 3, "test": 3 }])
+
+`db.inspection.insert([{ "_id": 1, "test": 1 },{ "_id": 3, "test": 3 }])`
 
 _**UPDATE:**_
 Update all documents in the zips collection where the city field is equal to "HUDSON" by adding 10 to the current value of the "pop" field.
