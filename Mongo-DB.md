@@ -28,6 +28,8 @@ Atlas handles all the complexity of deploying, managing, and healing your deploy
 * View all available databases:
 `show dbs`
 
+syntax : `db.{collection}.{query}`
+
 _**FIND:**_
 Find the documents with _id: 1
 
