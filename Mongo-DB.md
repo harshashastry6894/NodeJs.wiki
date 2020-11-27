@@ -1,6 +1,4 @@
 
-***
-# Mongo DB:
 It is no sql document data base and it uses a structered way to store and access data. (Ledger book)
 
 **Document:**
@@ -38,6 +36,7 @@ Find the documents with _id: 1
 `db.zips.find({"state": "NY", "city": "ALBANY"}).pretty()` -> returns data in user readable JSON format
 
 _**INSERT:**_
+
 Insert three test documents:
 
 `db.inspections.insert([ { "test": 1 }, { "test": 2 }, { "test": 3 } ])`
@@ -99,13 +98,20 @@ Drop the inspection collection.
 `db.inspection.drop()`
 
 _**LOGICAL OPERATORS:**_
-$eq -> equal 
-$neq -> not equal 
-$lt-> less than 
-$gt -> greater than  
-$lte -> less than or equal to 
-$gte -> greater than or equal to
-syntax: { field : { operator : value }}
+
+`$eq `-> equal 
+
+`$neq` -> not equal 
+
+`$lt `-> less than 
+
+`$gt` -> greater than  
+
+`$lte` -> less than or equal to 
+
+`$gte` -> greater than or equal to
+
+syntax: `{ field : { operator : value }}`
 
 Find all documents where the tripduration was less than or equal to 70 seconds and the usertype was not Subscriber:
 db.trips.find({ "tripduration": { "$lte" : 70 },
