@@ -4,20 +4,20 @@ It is no sql document data base and it uses a structered way to store and access
 **Document:**
 A way to organize and store data as a set of field value pairs.
 
-Mongo DB Atlas:
+**Mongo DB Atlas:**
 MongoDB Atlas is a fully-managed cloud database developed by the same people that build MongoDB. 
 Atlas handles all the complexity of deploying, managing, and healing your deployments on the cloud service provider of your choice (AWS, Azure, and GCP).
 
-Atlas: https://cloud.mongodb.com/v2/5fbe56b9cd3fab68c99facc1#clusters
-username: m001-student
-password: m001-mongodb-basics
+**Atlas: https://cloud.mongodb.com/v2/5fbe56b9cd3fab68c99facc1#clusters**
+**username: m001-student**
+**password: m001-mongodb-basics**
 
-DATA STORING
+**DATA STORING**
 -> MongoDB store data in JSON format.
 -> JSON is friendly, readable but it is text based, space and time consuming, limited data types.
 -> In order to avoid cons of JSON mongodb stores data in BSON format( Binary JSON) and it is not human readable. 
 
-Commands:
+**Commands:**
 
 View collections in the active db:
 show collections
@@ -28,12 +28,12 @@ use training
 View all available databases:
 show dbs
 
-FIND:
+_**FIND:**_
 Find the documents with _id: 1
 db.inspections.findOne({ "_id": 1 })
 db.zips.find({"state": "NY", "city": "ALBANY"}).pretty() -> returns data in user readable JSON format
 
-INSERT:
+_**INSERT:**_
 Insert three test documents:
 db.inspections.insert([ { "test": 1 }, { "test": 2 }, { "test": 3 } ])
 
@@ -48,7 +48,7 @@ db.inspections.insert([{ "_id": 1, "test": 1 },{ "_id": 1, "test": 2 },
 Insert multiple documents with _id: 1 with the default "ordered": true setting
 db.inspection.insert([{ "_id": 1, "test": 1 },{ "_id": 3, "test": 3 }])
 
-UPDATE:
+_**UPDATE:**_
 Update all documents in the zips collection where the city field is equal to "HUDSON" by adding 10 to the current value of the "pop" field.
 db.zips.updateMany({ "city": "HUDSON" }, { "$inc": { "pop": 10 } }) 
 $inc is used to increment the value.
@@ -68,7 +68,7 @@ db.grades.updateOne({ "student_id": 250, "class_id": 339 },
                      })
 $push is used to add a new value to already existing object.
 
-DELETE:
+_**DELETE:**_
 Delete all the documents that have test field equal to 1.
 db.inspections.deleteMany({ "test": 1 })
 
@@ -78,7 +78,7 @@ db.inspections.deleteOne({ "test": 3 })
 Drop the inspection collection.
 db.inspection.drop()
 
-LOGICAL OPERATORS:
+_**LOGICAL OPERATORS:**_
 $eq -> equal 
 $neq -> not equal 
 $lt-> less than 
