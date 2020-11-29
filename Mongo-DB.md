@@ -168,3 +168,7 @@ Find all documents where the trip lasted longer than 1200 seconds, and started a
 `db.trips.find({ "$expr": { "$and": [ { "$gt": [ "$tripduration", 1200 ]},
                          { "$eq": [ "$end station id", "$start station id" ]}
                        ]}}).count()`
+
+NOTE : When comparing with value use syntax `field : { operator : value }` 
+
+when comparing with field use `$expr` syntax `$expr  : { operator : [ field1, field2]} 
