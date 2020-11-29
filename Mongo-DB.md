@@ -144,7 +144,7 @@ syntax: `{ field: { operator : {statement}}`
 
 `$and` operator is used when you want to apply and more than once in an explicit query
 
-`Find all documents where airplanes CR2 or A81 left or landed in the KZN airport:
+Find all documents where airplanes CR2 or A81 left or landed in the KZN airport:
 
 `db.routes.find({ "$and": [ { "$or" :[ { "dst_airport": "KZN" },
                                     { "src_airport": "KZN" }
@@ -152,6 +152,11 @@ syntax: `{ field: { operator : {statement}}`
                           { "$or" :[ { "airplane": "CR2" },
                                      { "airplane": "A81" } ] }
                          ]}).pretty()`
+
+**Expressive Query Language**: `$expr`
+* It allows the use of aggregation expressions within the query language.
+* Allows to use variables and conditional expressions.
+* Used to compare same field of same document.
 
 Find all documents where the trip started and ended at the same station:
 
