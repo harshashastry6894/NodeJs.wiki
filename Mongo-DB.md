@@ -172,3 +172,9 @@ Find all documents where the trip lasted longer than 1200 seconds, and started a
 NOTE : When comparing with value use syntax `field : { operator : value }` 
 
 when comparing with field use `$expr` syntax `$expr  : { operator : [ field1, field2]} 
+
+**Array operations:**
+
+* `$push` allows to add an element to array.
+* Turns field to an array field if it was a previously a different value.
+
