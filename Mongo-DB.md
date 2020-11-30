@@ -178,15 +178,31 @@ when comparing with field use `$expr` syntax `$expr  : { operator : [ field1, fi
 * `$push` allows to add an element to array.
 * Turns field to an array field if it was a previously a different value.
 
-Returns a all the document in which a particular value present in an array:
+Returns all documents in which a particular value present in an array:
 
 `db.airbnb.find({"amenties": "wifi"})`
 
-Returns a document that matches all the specified values with same order:
+Returns all documents that matches all the specified values with same order:
 
 `db.airbnb.find({"amenties": ["wifi", "Internet", ... ]})`
 
-Returns a document that matches all the specified values without order:
+Returns all documents that matches all the specified values without order:
 
 `db.airbnb.find({"amenties":{"$all": ["wifi", "Internet", ... ]}})`
 
+Returns all documents that matches specified size:
+
+`db.airbnb.find({"amenties":{"$size": 20}})`
+
+Find all documents with exactly 20 amenities which include all the amenities listed in the query array:
+
+`db.listingsAndReviews.find({ "amenities": {
+                                  "$size": 20,
+                                  "$all": [ "Internet", "Wifi",  "Kitchen",
+                                           "Heating", "Family/kid friendly",
+                                           "Washer", "Dryer", "Essentials",
+                                           "Shampoo", "Hangers",
+                                           "Hair dryer", "Iron",
+                                           "Laptop friendly workspace" ]
+                                         }
+                            }).pretty()`
