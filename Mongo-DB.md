@@ -258,3 +258,19 @@ Find all documents where the student had an extra credit score:
 
 `db.grades.find({ "scores": { "$elemMatch": { "type": "extra credit" } }
                }).pretty()`
+
+**Querying array and sub documents:**
+* MQL uses dot-notation to specify the address of nested elements in a document.
+* To use dot notation in arrays specify the position of the elements in the array.
+
+`db.collection.find({"field1.other field.also a field": "value"})`
+* Regex is used to match the elements
+
+`db.companies.find({ "relationships.0.person.first_name": "Mark",
+                    "relationships.0.title": { "$regex": "CEO" } }`
+* To check every elements in the array use `$elematch`
+
+`db.companies.find({ "relationships":
+                      { "$elemMatch": { "is_past": true,
+                                        "person.first_name": "Mark" } } },
+                  { "name": 1 }).count()`
