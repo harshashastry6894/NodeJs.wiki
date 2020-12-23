@@ -9,3 +9,7 @@ nodemon -> execute server automatically when changes done.
 mongoose -> Mongo db driver for js.
 
 dotenv -> To fetch config information.
+
+eslint -> This is an open source project that provides a pluggable linting utility for JavaScript for cleaner codes. Basically, Eslint helps us write cleaner codes
+
+BabelJS -> This is a compiler for writing next generation JavaScript. It complies earlier ECMA versions to ES5.
