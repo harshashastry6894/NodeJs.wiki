@@ -11,6 +11,7 @@ Atlas handles all the complexity of deploying, managing, and healing your deploy
 * Atlas: https://cloud.mongodb.com/v2/5fbe56b9cd3fab68c99facc1#clusters
 * username: m001-student
 * password: m001-mongodb-basics
+* mongodb+srv://m001-student:<password>@shastry.ttomw.mongodb.net/test
 
 **Data Storing**
 * MongoDB store data in JSON format.
