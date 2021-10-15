@@ -23,3 +23,5 @@ Read:
 Delete:
 * deleteOne(filter, options)
 * deletMany(filter, options)
+
+Note: if you pass {} as filter in update or delete then it will update or delete all documents
